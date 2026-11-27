@@ -119,15 +119,15 @@ h2{font-size:32px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
   radial-gradient(ellipse 50% 40% at 50% 60%,rgba(127,90,240,.08),transparent)}
 .cta h2{margin-bottom:8px}
 .cta p{color:var(--muted);margin-bottom:28px;font-size:16px}
-/* Lanzou download card */
-.lanzou{margin:28px auto 0;max-width:420px;background:var(--card);border:1px solid var(--border);
+/* Quark Pan download card */
+.pan-dl{margin:28px auto 0;max-width:420px;background:var(--card);border:1px solid var(--border);
   border-radius:var(--r);padding:20px;text-align:center}
-.lanzou h3{font-size:15px;font-weight:600;margin-bottom:4px}
-.lanzou .hint{font-size:12px;color:var(--muted);margin-bottom:14px}
-.lanzou .hint b{color:var(--green);font-weight:600}
-.lanzou .btn{width:100%;justify-content:center}
-.lanzou .pwd-note{font-size:11px;color:var(--muted);margin-top:10px}
-.lanzou .pwd-note code{background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;
+.pan-dl h3{font-size:15px;font-weight:600;margin-bottom:4px}
+.pan-dl .hint{font-size:12px;color:var(--muted);margin-bottom:14px}
+.pan-dl .hint b{color:var(--green);font-weight:600}
+.pan-dl .btn{width:100%;justify-content:center}
+.pan-dl .pwd-note{font-size:11px;color:var(--muted);margin-top:10px}
+.pan-dl .pwd-note code{background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;
   font:600 11px var(--font);color:var(--text)}
 
 /* Footer */
@@ -279,15 +279,15 @@ footer{padding:40px;text-align:center;color:var(--muted);font-size:13px;border-t
     </a>
   </div>
 
-  <!-- Lanzouyun download -->
-  <div class="lanzou" data-build="lanzou">
-    <h3 data-build="heading"><span data-frame="text">蓝奏云下载</span></h3>
-    <p class="hint"><span data-frame="text">文件 74.4 MB · 解压密码 </span><b data-frame="text">pclcex</b></p>
-    <button class="btn btn-pri" id="lanzou-btn">
+  <!-- Quark Pan download -->
+  <div class="pan-dl" data-build="pan">
+    <h3 data-build="heading"><span data-frame="text">夸克网盘下载</span></h3>
+    <p class="hint"><span data-frame="text">文件 23.5 MB · 提取码 </span><b data-frame="text">8RNT</b></p>
+    <button class="btn btn-pri" id="quark-btn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg>
-      <span data-frame="text">打开蓝奏云 · 密码已复制</span>
+      <span data-frame="text">打开夸克网盘 · 提取码已复制</span>
     </button>
-    <p class="pwd-note"><span data-frame="text">点击后密码 </span><code data-frame="text">pclcex</code><span data-frame="text"> 已复制到剪贴板，直接粘贴即可</span></p>
+    <p class="pwd-note"><span data-frame="text">点击后提取码 </span><code data-frame="text">8RNT</code><span data-frame="text"> 已复制到剪贴板，直接粘贴即可</span></p>
   </div>
 </section>
 
@@ -985,18 +985,20 @@ addEventListener('scroll', () => { markChars(); measureVisible(); maintainSwarm(
 addEventListener('resize', () => { markChars(); measureVisible(); maintainSwarm(1); }, { passive:true });
 addEventListener('load', () => { markChars(); measureVisible(); maintainSwarm(1); });
 
-/* Lanzouyun download: copy the extract password to clipboard, then open the share.
+/* Quark Pan download: copy the share code to clipboard, then open the share.
    The browser blocks programmatic fill of cross-origin form fields, so the
-   closest we can get to "auto-fill" is pre-copying the password for a one-press paste. */
-const lanzouBtn = document.getElementById('lanzou-btn');
-if(lanzouBtn){
-  lanzouBtn.addEventListener('click', () => {
-    const pwd = 'pclcex';
+   closest we can get to "auto-fill" is pre-copying the code for a one-press paste. */
+const QUARK_URL = 'https://pan.quark.cn/s/96808601c113?pwd=8RNT';
+const QUARK_CODE = '8RNT';
+const quarkBtn = document.getElementById('quark-btn');
+if(quarkBtn){
+  quarkBtn.addEventListener('click', () => {
+    const pwd = QUARK_CODE;
     const done = () => {
       // brief visual feedback on the button
-      const orig = lanzouBtn.querySelector('span').textContent;
-      const sp = lanzouBtn.querySelector('span');
-      sp.textContent = '密码已复制 · 已打开';
+      const sp = quarkBtn.querySelector('span');
+      const orig = sp.textContent;
+      sp.textContent = '提取码已复制 · 已打开';
       setTimeout(() => { sp.textContent = orig; }, 2200);
     };
     if(navigator.clipboard && navigator.clipboard.writeText){
@@ -1012,7 +1014,7 @@ if(lanzouBtn){
       document.body.removeChild(ta);
       done();
     }
-    window.open('https://wwayy.lanzoue.com/iohy44glez7i', '_blank', 'noopener');
+    window.open(QUARK_URL, '_blank', 'noopener');
   });
 }
 
