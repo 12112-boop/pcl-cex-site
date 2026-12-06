@@ -280,26 +280,16 @@ footer{padding:40px;text-align:center;color:var(--muted);font-size:13px;border-t
     </a>
   </div>
 
-  <!-- Netdisk mirrors -->
+  <!-- Netdisk mirror -->
   <div class="pan-grid">
     <div class="pan-dl" data-build="pan">
       <h3 data-build="heading"><span data-frame="text">夸克网盘下载</span></h3>
-      <p class="hint"><span data-frame="text">文件 23.5 MB · 提取码 </span><b data-frame="text">8RNT</b></p>
+      <p class="hint"><span data-frame="text">文件 187.8 MB · 无需提取码</span></p>
       <button class="btn btn-pri" id="quark-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg>
-        <span data-frame="text">打开夸克网盘 · 提取码已复制</span>
+        <span data-frame="text">打开夸克网盘</span>
       </button>
-      <p class="pwd-note"><span data-frame="text">点击后提取码 </span><code data-frame="text">8RNT</code><span data-frame="text"> 已复制到剪贴板，直接粘贴即可</span></p>
-    </div>
-
-    <div class="pan-dl" data-build="pan">
-      <h3 data-build="heading"><span data-frame="text">123 云盘下载</span></h3>
-      <p class="hint"><span data-frame="text">文件 23.5 MB · 免登录 · 不限速</span></p>
-      <button class="btn btn-pri" id="pan123-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg>
-        <span data-frame="text">打开 123 云盘 · 无需提取码</span>
-      </button>
-      <p class="pwd-note"><span data-frame="text">点击直接进入分享页，无需提取码，免登录下载</span></p>
+      <p class="pwd-note"><span data-frame="text">点击直接进入分享页，无需提取码</span></p>
     </div>
   </div>
 </section>
@@ -998,49 +988,16 @@ addEventListener('scroll', () => { markChars(); measureVisible(); maintainSwarm(
 addEventListener('resize', () => { markChars(); measureVisible(); maintainSwarm(1); }, { passive:true });
 addEventListener('load', () => { markChars(); measureVisible(); maintainSwarm(1); });
 
-/* Quark Pan download: copy the share code to clipboard, then open the share.
-   The browser blocks programmatic fill of cross-origin form fields, so the
-   closest we can get to "auto-fill" is pre-copying the code for a one-press paste. */
-const QUARK_URL = 'https://pan.quark.cn/s/96808601c113?pwd=8RNT';
-const QUARK_CODE = '8RNT';
+/* Quark Pan download: this share carries no extract code, so just open it. */
+const QUARK_URL = 'https://pan.quark.cn/s/fe95edb731b2';
 const quarkBtn = document.getElementById('quark-btn');
 if(quarkBtn){
   quarkBtn.addEventListener('click', () => {
-    const pwd = QUARK_CODE;
-    const done = () => {
-      // brief visual feedback on the button
-      const sp = quarkBtn.querySelector('span');
-      const orig = sp.textContent;
-      sp.textContent = '提取码已复制 · 已打开';
-      setTimeout(() => { sp.textContent = orig; }, 2200);
-    };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(pwd).then(done).catch(done);
-    } else {
-      // fallback for older browsers
-      const ta = document.createElement('textarea');
-      ta.value = pwd;
-      ta.style.cssText = 'position:fixed;opacity:0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch(_){}
-      document.body.removeChild(ta);
-      done();
-    }
-    window.open(QUARK_URL, '_blank', 'noopener');
-  });
-}
-
-/* 123 Cloud Drive: the share has no extract code, so just open it. */
-const PAN123_URL = 'https://1820164853.share.123pan.cn/123pan/rv4ojv-JIeNv';
-const pan123Btn = document.getElementById('pan123-btn');
-if(pan123Btn){
-  pan123Btn.addEventListener('click', () => {
-    const sp = pan123Btn.querySelector('span');
+    const sp = quarkBtn.querySelector('span');
     const orig = sp.textContent;
-    sp.textContent = '已打开 123 云盘';
+    sp.textContent = '已打开夸克网盘';
     setTimeout(() => { sp.textContent = orig; }, 2200);
-    window.open(PAN123_URL, '_blank', 'noopener');
+    window.open(QUARK_URL, '_blank', 'noopener');
   });
 }
 
